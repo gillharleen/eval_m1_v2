@@ -1,0 +1,24 @@
+name: 'eval_m1_v2'
+profile: 'eval_m1_v2'
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+
+# Configuring models
+models:
+  eval_m1_v2:
+    
+    bronze:
+      materialized: view
+      +schema: bronze
+
+    silver:
+      +materialized: view
+      +schema: silver
+
+    gold:
+      +materialized: table
+      +schema: gold
+
+seeds:
+  eval_m1_v2:
+    +schema: raw
