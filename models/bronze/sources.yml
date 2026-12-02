@@ -1,14 +1,38 @@
 version: 2
 
 sources:
-  - name: raw
-    schema: dbt_raw
-    loaded_at_field: loaded_at
-    freshness:
-      warn_after: {count: 3, period: day}
-      error_after: {count: 4, period: day}
+  # Source 1: our own website app database (OLTP), created by init.sql
+  - name: web_app
+    schema: web_app
     tables:
       - name: customers
+        loaded_at_field: updated_at
+        freshness:
+          warn_after: {count: 7, period: day}
+          error_after: {count: 30, period: day}
       - name: products
+        
       - name: orders
+        loaded_at_field: updated_at
+        freshness:
+          warn_after: {count: 1, period: day}
+          error_after: {count: 2, period: day}
       - name: order_items
+
+  # Source 2: marketplace CSV reports, loaded with dbt seed
+  - name: marketplace
+    schema: dbt_raw
+    loaded_at_field: loaded_at
+    tables:
+      - name: mkt_customers
+        freshness:
+          warn_after: {count: 7, period: day}
+          error_after: {count: 30, period: day}
+      - name: mkt_orders
+        freshness:
+          warn_after: {count: 1, period: day}
+          error_after: {count: 2, period: day}
+      - name: mkt_order_items
+        freshness:
+          warn_after: {count: 1, period: day}
+          error_after: {count: 2, period: day}

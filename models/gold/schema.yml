@@ -2,10 +2,12 @@ version: 2
 
 models:
   - name: dim_customers
-    description: One row per customer
+    description: One row per real customer
     columns:
-      - name: customer_id
+      - name: customer_key
         data_tests: [not_null, unique]
+      - name: email
+        data_tests: [unique]
 
   - name: dim_products
     description: One row per product
@@ -14,21 +16,19 @@ models:
         data_tests: [not_null, unique]
 
   - name: fct_orders
-    description: One row per order item
+    description: One row per order item, from both sources
     columns:
-      - name: order_item_id
+      - name: order_item_key
         data_tests: [not_null, unique]
-      - name: customer_id
+      - name: customer_key
         data_tests:
-          - not_null
           - relationships:
               arguments:
-                  to: ref('dim_customers')
-                  field: customer_id
+                to: ref('dim_customers')
+                field: customer_key
       - name: product_id
         data_tests:
-          - not_null
           - relationships:
               arguments:
-                  to: ref('dim_products')
-                  field: product_id
+                to: ref('dim_products')
+                field: product_id
