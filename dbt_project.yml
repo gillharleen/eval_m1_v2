@@ -1,24 +1,35 @@
 name: 'eval_m1_v2'
 profile: 'eval_m1_v2'
-clean-targets:         # directories to be removed by `dbt clean`
+
+clean-targets:
   - "target"
 
-# Configuring models
 models:
   eval_m1_v2:
-    
+
     bronze:
-      materialized: view
+      +materialized: view
       +schema: bronze
+      +tags: ['bronze']
+      +meta:
+        owner: ingestion-team
 
     silver:
       +materialized: view
       +schema: silver
+      +tags: ['silver']
+      +meta:
+        owner: data-engineering-team
 
     gold:
       +materialized: table
       +schema: gold
+      +tags: ['gold']
+      +meta:
+        owner: analytics-team
 
 seeds:
   eval_m1_v2:
     +schema: raw
+    +meta:
+      owner: ingestion-team
